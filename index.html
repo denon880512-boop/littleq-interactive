@@ -78,7 +78,7 @@ if(has(/续航|防水|材质|蓝牙版本|延迟多少|多长|保养/))return ''
 return facts[k]|| (has(/芯片|采样率|重量|动态范围/)?facts.qd:has(/振膜|钻石/)?facts.bas:'')}
 let seq=0;async function ask(q){q=q.trim();if(!q)return;input.value='';let id=++seq,a=lookup(q),refs=[];document.querySelector('#refs')?.remove()
 
-if(!/^(你好|谢谢|再见|你是谁|小q好)[！。？!]*$/i.test(q)&&location.protocol.startsWith('http')&&true){
+if(!/^(你好|谢谢|再见|你是谁|小q好)[！。？!]*$/i.test(q)&&location.protocol.startsWith('http')&&!location.hostname.endsWith('.github.io')){
 stop();ans.textContent='让我想一想…'
 try{let r=await fetch('./api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,history:hist.slice(0,3)}),signal:window.AbortSignal?.timeout?.(33000)});if(!r.ok)throw Error();let data=await r.json();a=data.answer;refs=data.refs||[];if(id===seq&&data.voice)spoken.set(a,data.voice)}catch{a='联网查询暂时不可用。'+(a||'请稍后再试。')}}
 if(id!==seq)return
